@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mokuame — Links</title>
+<link rel="preload" as="image" href="assets/bg-portrait.webp" media="(orientation: portrait)">
+<link rel="preload" as="image" href="assets/bg-landscape.webp" media="(orientation: landscape)">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preload" as="image" href="assets/avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    color: #e9eff5;
+    background-image: var(--bg-p); background-position: center; background-size: cover; background-attachment: fixed;
+  }
+  main { position: relative; z-index: 1; max-width: 500px; margin: 0 auto; padding: 72px 28px 72px; }
+  .head { display: flex; align-items: center; gap: 18px; }
+  .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 28px rgba(4,12,24,.4); }
+  .moon { font-size: 20px; opacity: .9; }
+  h1 {
+    font-size: 40px; font-weight: 700; letter-spacing: .06em;
+  }
+  .sub { margin-top: 10px; font-size: 15px; color: rgba(226,236,248,.92); }
+  .bio { margin-top: 24px; font-size: 16.5px; line-height: 2; color: rgba(233,239,245,.94); }
+  h2 {
+    margin: 46px 0 6px; font-size: 13.5px; font-weight: 600;
+    letter-spacing: .12em; color: rgba(205,222,242,.95);
+  }
+  .links a {
+    display: flex; align-items: center; gap: 13px;
+    padding: 18px 8px;
+    border-bottom: 1px solid rgba(255,255,255,.11);
+    color: #eef3f8; text-decoration: none;
+  }
+  .links a:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+  .links .mark img { width: 24px; height: 24px; border-radius: 6px; display: block; }
+  .links .mark {
+    width: 42px; height: 42px; flex: none; border-radius: 10px;
+    display: grid; place-items: center; font-size: 14px; font-weight: 700;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .links .name { font-size: 17.5px; font-weight: 600; }
+  .links .desc { font-size: 13.5px; color: rgba(226,236,248,.9); margin-top: 2px; }
+  .links .arrow { margin-left: auto; color: rgba(198,213,230,.6); }
+  .note { margin-top: 36px; font-size: 12.5px; line-height: 1.9; color: rgba(198,213,230,.66); }
+  @media (min-aspect-ratio: 1/1) {
+    body { background-image: var(--bg-l); }
+  }
+
+  .tabs { display: flex; gap: 22px; margin-top: 34px; }
+    .tabs button {
+    background: none; border: none; cursor: pointer; padding: 0 0 6px;
+    font: inherit; font-size: 15px; font-weight: 600; color: rgba(230,240,250,.78);
+    border-bottom: 2px solid transparent;
+  }
+  .tabs button.on { color: #fff; border-bottom-color: rgba(255,255,255,.85); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .grid img { width: 100%; aspect-ratio: 16/10; object-position: center 35%; object-fit: contain; background: rgba(6,12,22,.35); border-radius: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,.18); }
+  .grid img:first-child { grid-column: 1 / -1; aspect-ratio: 16/9; }
+  #lightbox { position: fixed; inset: 0; background: rgba(4,8,16,.92); display: none; place-items: center; z-index: 9; }
+  #lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 10px; }
+
+  .works { margin-top: 22px; }
+  .works a { display: block; padding: 16px 6px; border-bottom: 1px solid rgba(255,255,255,.11); color: #eef3f8; text-decoration: none; }
+  .works a:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+  .works .name { font-size: 17.5px; font-weight: 600; }
+  .works .price { font-size: 13.5px; color: rgba(226,236,248,.92); margin-left: 10px; }
+
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .wgrid a { color: #eef3f8; text-decoration: none; }
+  .wgrid img, .wgrid .ph { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: rgba(6,12,22,.35); border-radius: 12px; border: 1px solid rgba(255,255,255,.18); display: block; }
+  .wgrid .ph { background: rgba(255,255,255,.10); }
+  .wgrid .name { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+  .wgrid .price { font-size: 13px; color: rgba(226,236,248,.92); }
+  .wgrid a:first-child { grid-column: 1 / -1; }
+  .wgrid a:first-child img { aspect-ratio: 4/3; object-position: center 35%; }
+
+  #clock { position: fixed; top: 18px; right: 22px; width: 92px; text-align: right; font-size: 15px; font-weight: 600; color: rgba(238,245,252,.92); letter-spacing: .06em; z-index: 5; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .song { margin-top: 40px; }
+  .song .label { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: rgba(205,222,242,.95); margin-bottom: 10px; }
+  .song iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; display: block; }
+
+  .player { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  .player img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .player .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,12,22,.05), rgba(6,12,22,.62)); }
+  .player .meta { position: absolute; left: 16px; right: 76px; bottom: 14px; color: #fff; }
+  .player .title { font-size: 16px; font-weight: 700; line-height: 1.35; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .player .artist { font-size: 12.5px; color: rgba(235,242,250,.85); margin-top: 3px; }
+  .player .play {
+    position: absolute; right: 16px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #fff; font-size: 17px; cursor: pointer; display: grid; place-items: center; padding-left: 3px;
+  }
+  .player iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 8; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(8,16,28,.22), rgba(8,16,28,.40));
+  }
+  .links .mark { opacity: 0; transition: opacity .5s ease; }
+  .links .mark.show { opacity: 1; }
+
+  .song { opacity: 0; transition: opacity .8s ease; }
+  .song.show { opacity: 1; }
+
+  .links a { pointer-events: none; }
+  .links a .mark, .links a .name, .links a .desc { pointer-events: auto; }
+</style>
+</head>
+<body>
+<div id="clock"></div>
+<canvas id="stars"></canvas>
+<main id="app"></main>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" alt=""></div>
+<script>
+const X_SVG = '<svg width="20" height="20" fill="#ffffff" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>';
+function el(tag, cls, text) { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+async function render() {
+  const cfg = await (await fetch('config.json')).json();
+  document.title = cfg.profile.name + ' — Links';
+  document.body.style.setProperty('--bg-p', `url("${cfg.profile.bgPortrait}")`);
+  document.body.style.setProperty('--bg-l', `url("${cfg.profile.bgLandscape}")`);
+  const app = document.getElementById('app');
+  const head = el('div','head');
+  const av = el('img','avatar'); av.src = cfg.profile.avatar; av.alt='';
+  const h1 = el('h1','',cfg.profile.name); h1.id='name';
+  head.append(av,h1); app.append(head, el('p','sub',cfg.profile.sub));
+  const bio = el('p','bio',cfg.profile.bio); bio.id='bio'; app.append(bio);
+  const tabs = el('div','tabs');
+  cfg.tabs.forEach((t,i)=>{ const b=el('button', i===0?'on':'', t.label); b.id='tab-'+t.id; b.type='button'; b.addEventListener('click',()=>window.showPage(t.id)); tabs.append(b); });
+  app.append(tabs);
+  const pageLinks = el('div'); pageLinks.id='page-links';
+  for (const cat of cfg.linkCategories) {
+    pageLinks.append(el('h2','',cat.title));
+    const nav = el('nav','links');
+    for (const l of cat.links) {
+      const a = el('a'); a.href=l.url;
+      const mark = el('span','mark');
+      if (l.icon==='x') mark.innerHTML=X_SVG;
+      else if (l.icon) { const img=el('img'); img.src=l.icon; img.alt=l.name; mark.append(img); }
+      const wrap = el('span'); wrap.append(el('span','name',l.name), el('div','desc',l.desc));
+      a.append(mark, wrap, el('span','arrow','›'));
+      nav.append(a);
+    }
+    pageLinks.append(nav);
+  }
+  app.append(pageLinks);
+  const pagePhotos = el('div'); pagePhotos.id='page-photos'; pagePhotos.hidden=true;
+  const grid = el('div','grid');
+  for (const src of cfg.photos) { const img=el('img'); img.src=src; img.alt=''; img.loading='lazy'; img.onclick=()=>openLb(src); grid.append(img); }
+  pagePhotos.append(grid); app.append(pagePhotos);
+  const pageWorks = el('div'); pageWorks.id='page-works'; pageWorks.hidden=true;
+  const wgrid = el('div','wgrid');
+  for (const w of cfg.works) {
+    const a=el('a'); a.href=w.url;
+    if (w.image) { const img=el('img'); img.src=w.image; img.alt=w.name; a.append(img); }
+    else a.append(el('span','ph'));
+    a.append(el('span','name',w.name), el('span','price',w.price));
+    wgrid.append(a);
+  }
+  pageWorks.append(wgrid); app.append(pageWorks);
+  if (cfg.song.youtubeId) {
+    const song = el('div','song'); song.id='song';
+    song.append(el('div','label',cfg.song.label));
+    const player = el('div','player'); player.id='player';
+    const thumb = el('img'); thumb.src=`https://i.ytimg.com/vi/${cfg.song.youtubeId}/hqdefault.jpg`; thumb.alt='';
+    const meta = el('div','meta'); meta.append(el('div','title',cfg.song.title), el('div','artist',cfg.song.artist));
+    const play = el('button','play','▶'); play.setAttribute('aria-label','再生');
+    play.onclick=()=>{ player.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${cfg.song.youtubeId}?autoplay=1&rel=0&controls=0&modestbranding=1&playsinline=1" title="${cfg.song.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; };
+    player.append(thumb, el('div','shade'), meta, play);
+    song.append(player); app.append(song);
+  }
+  initEffects();
+}
+window.showPage = function(name) {
+  document.querySelectorAll('[id^="page-"]').forEach((el) => { el.hidden = el.id !== 'page-' + name; });
+  const song=document.getElementById('song'); if(song) song.hidden = name !== 'links';
+  document.querySelectorAll('.tabs button').forEach((el) => { el.classList.toggle('on', el.id === 'tab-' + name); });
+};
+render().catch(()=>{ document.body.style.background='#fff'; const a=document.getElementById('app'); a.style.color='#000'; a.textContent='読み込みに失敗しました'; });
+function initEffects() {
+
+  if (location.hash === '#photos') showPage('photos');
+  if (location.hash === '#works') showPage('works');
+  function tick() {
+    const d = new Date();
+    const _c=document.getElementById('clock'); if(_c) _c.textContent =
+      String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
+  }
+  tick();
+      const cv = document.getElementById('stars');
+  const ctx = cv.getContext('2d');
+  let W, H;
+  function resize() { const dpr = Math.min(devicePixelRatio, 2); cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  resize(); addEventListener('resize', resize);
+  function makeSprite(core, mid, edge, spikes) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 96;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    rg.addColorStop(0, core);
+    rg.addColorStop(.28, mid);
+    rg.addColorStop(1, edge);
+    g.fillStyle = rg;
+    g.fillRect(0, 0, 96, 96);
+    if (spikes) {
+      g.globalCompositeOperation = 'lighter';
+      for (const [w, h] of [[92, 3], [3, 92]]) {
+        const lg = g.createLinearGradient(48 - w / 2, 48 - h / 2, 48 + w / 2, 48 + h / 2);
+        lg.addColorStop(0, 'rgba(255,255,255,0)');
+        lg.addColorStop(.5, 'rgba(255,255,255,.75)');
+        lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = lg;
+        g.fillRect(48 - w / 2, 48 - h / 2, w, h);
+      }
+    }
+    return c;
+  }
+  const sprites = [
+    makeSprite('rgba(252,254,255,1)', 'rgba(220,232,250,.55)', 'rgba(200,218,246,0)', false),
+    makeSprite('rgba(255,250,252,1)', 'rgba(250,214,232,.55)', 'rgba(240,190,220,0)', false),
+    makeSprite('rgba(248,252,255,1)', 'rgba(190,216,252,.55)', 'rgba(160,195,248,0)', false),
+    makeSprite('rgba(252,250,255,1)', 'rgba(222,200,250,.55)', 'rgba(200,170,244,0)', false),
+    makeSprite('rgba(248,254,255,1)', 'rgba(190,238,250,.55)', 'rgba(155,222,246,0)', false),
+    makeSprite('rgba(253,252,255,1)', 'rgba(230,222,252,.55)', 'rgba(210,198,248,0)', false),
+    makeSprite('rgba(255,252,248,1)', 'rgba(252,222,196,.5)', 'rgba(248,200,165,0)', false),
+    makeSprite('rgba(252,254,255,1)', 'rgba(214,230,252,.6)', 'rgba(195,215,248,0)', true),
+  ];
+
+  const parts = [];
+  function addStar(x, y, vx, vy, r, life) {
+    if (parts.length > 6000) {
+      for (let i = 0; i < parts.length - 6000; i++) {
+        const old = parts[i];
+        if (old.life - old.age > 1.4) old.life = old.age + 1.4;
+      }
+    }
+    parts.push({ x, y, vx, vy, r, life, age: 0, tw: Math.random() * Math.PI * 2, tws: 2 + Math.random() * 4, sp: Math.random() < .07 ? 7 : Math.floor(Math.random() * 7), rot: Math.random() * Math.PI, sx: .7 + Math.random() * .6, sy: .7 + Math.random() * .6 });
+  }
+  let holding = false, lastMove = 0, lastPos = null;
+  document.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (holding) {
+      if (lastPos) {
+        const dx = e.clientX - lastPos.x, dy = e.clientY - lastPos.y;
+        const steps = Math.max(1, Math.floor(Math.hypot(dx, dy) / 4));
+        for (let i = 0; i < steps; i++) {
+          const px = lastPos.x + dx * i / steps, py = lastPos.y + dy * i / steps;
+          for (let j = 0; j < 4; j++) {
+            const gx = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+            const gy = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+            addStar(px + gx * 40, py + gy * 25, 0, 3 + Math.random() * 5, .5 + Math.random() * Math.random() * 1.6, .96 + Math.random() * .64);
+          }
+        }
+      }
+      lastPos = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    if (now - lastMove < 12) return;
+    lastMove = now;
+    addStar(e.clientX + (Math.random() * 16 - 8), e.clientY + (Math.random() * 12 - 6), 0, 9 + Math.random() * 8, .7 + Math.random() * Math.random() * 1.9, 1.1 + Math.random() * .7);
+  });
+  window.addEventListener('pointerdown', (e) => {
+    holding = true;
+    lastPos = { x: e.clientX, y: e.clientY };
+    for (let i = 0; i < 16; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = 26 + Math.random() * Math.random() * 150;
+      addStar(e.clientX, e.clientY, Math.cos(ang) * sp, Math.sin(ang) * sp - 14, .7 + Math.random() * Math.random() * 2.3, 1.2 + Math.random() * .9);
+    }
+  });
+  document.addEventListener('pointerup', () => { holding = false; lastPos = null; });
+  document.addEventListener('pointercancel', () => { holding = false; lastPos = null; });
+  const typeQueue = [];
+  document.querySelectorAll('#clock, main *').forEach((el) => {
+    if (el.children.length === 0 && el.textContent.trim()) {
+      typeQueue.push({ el, text: el.textContent });
+      el.textContent = '';
+    }
+  });
+  const nameItem = typeQueue.findIndex((q) => q.el.id === 'name');
+  if (nameItem >= 0) typeQueue.push(typeQueue.splice(nameItem, 1)[0]);
+  let qIdx = 0, cIdx = 0;
+  function typeAll() {
+    if (qIdx >= typeQueue.length) { tick(); setInterval(tick, 1000); return; }
+    const cur = typeQueue[qIdx];
+    if (cur.el.closest('.song')) document.getElementById('song').classList.add('show');
+    const link = cur.el.closest('.links a');
+    if (link) link.querySelector('.mark').classList.add('show');
+    cur.el.textContent = cur.text.slice(0, cIdx) + (cIdx < cur.text.length ? '▌' : '');
+    if (cIdx < cur.text.length) {
+      cIdx++;
+      setTimeout(typeAll, cur.el.id === 'name' ? 150 : 12);
+    } else {
+      qIdx++;
+      cIdx = 0;
+      setTimeout(typeAll, 12);
+    }
+  }
+  typeAll();
+  const flies = [];
+  for (let i = 0; i < 16; i++) {
+    flies.push({
+      x: Math.random() * innerWidth,
+      y: innerHeight * (.55 + Math.random() * .42),
+      ph: Math.random() * Math.PI * 2,
+      sp: .25 + Math.random() * .5,
+      r: 1.1 + Math.random() * 1.5,
+    });
+  }
+  function drawFlies(now) {
+    const t = now / 1000;
+    ctx.globalCompositeOperation = 'lighter';
+    for (const f of flies) {
+      const x = f.x + Math.sin(t * f.sp + f.ph) * 34;
+      const y = f.y + Math.cos(t * f.sp * .8 + f.ph * 1.7) * 20;
+      const glow = Math.pow(Math.max(0, Math.sin(t * .9 + f.ph * 3)), 3);
+      if (glow < .02) continue;
+      const r = f.r * Math.min(devicePixelRatio, 2) * 5;
+      ctx.globalAlpha = glow * .85;
+      ctx.drawImage(sprites[0], x * Math.min(devicePixelRatio, 2) - r, y * Math.min(devicePixelRatio, 2) - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+  let prev = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - prev) / 1000);
+    prev = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.age += dt;
+      if (p.age >= p.life) { parts.splice(i, 1); continue; }
+      p.vx *= (1 - 1.7 * dt);
+      p.vy = p.vy * (1 - 1.7 * dt) + 16 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      const t = p.age / p.life;
+      const fadeIn = Math.min(1, p.age / .18);
+      const fadeOut = Math.pow(1 - t, .8);
+      const a = fadeIn * fadeOut * (.86 + .14 * Math.sin(p.tw + p.age * p.tws)) * .95;
+      const r = p.r * Math.min(devicePixelRatio, 2) * 4.2;
+      ctx.globalAlpha = a;
+      ctx.save(); ctx.translate(p.x * Math.min(devicePixelRatio, 2), p.y * Math.min(devicePixelRatio, 2)); ctx.rotate(p.rot); ctx.drawImage(sprites[p.sp], -r * p.sx, -r * p.sy, r * 2 * p.sx, r * 2 * p.sy); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    drawFlies(now);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.openLb = function(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').style.display = 'grid';
+  }
+
+}
+</script>
+</body>
+</html>

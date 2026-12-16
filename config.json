@@ -1,0 +1,110 @@
+{
+  "profile": {
+    "name": "mokuame",
+    "sub": "VRChat依存症",
+    "bio": "とまらない やめられない",
+    "avatar": "assets/avatar.webp",
+    "bgPortrait": "assets/bg-portrait.webp",
+    "bgLandscape": "assets/bg-landscape.webp"
+  },
+  "tabs": [
+    {
+      "id": "links",
+      "label": "リンク"
+    },
+    {
+      "id": "photos",
+      "label": "写真"
+    },
+    {
+      "id": "works",
+      "label": "作品（BOOTH）"
+    }
+  ],
+  "linkCategories": [
+    {
+      "title": "SNS",
+      "links": [
+        {
+          "name": "X",
+          "desc": "@mokuame__",
+          "url": "https://x.com/mokuame__",
+          "icon": "x"
+        },
+        {
+          "name": "X（鍵垢）",
+          "desc": "@Oesterreich1938",
+          "url": "https://x.com/Oesterreich1938",
+          "icon": "x"
+        }
+      ]
+    },
+    {
+      "title": "その他",
+      "links": [
+        {
+          "name": "BOOTH",
+          "desc": "木星工房",
+          "url": "https://t0k.booth.pm",
+          "icon": "assets/booth.png"
+        }
+      ]
+    },
+    {
+      "title": "VRC",
+      "links": [
+        {
+          "name": "VRChat",
+          "desc": "もくあめ",
+          "url": "https://vrchat.com/home/user/usr_def16d05-0971-43ed-a281-2461ae629219",
+          "icon": "assets/vrchat.png"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "https://moku2009.github.io/vrc-photos/1.jpg",
+    "https://moku2009.github.io/vrc-photos/2.jpg",
+    "https://moku2009.github.io/vrc-photos/3.jpg",
+    "https://moku2009.github.io/vrc-photos/4.jpg",
+    "https://moku2009.github.io/vrc-photos/5.jpg",
+    "https://moku2009.github.io/vrc-photos/6.jpg",
+    "https://moku2009.github.io/vrc-photos/7.jpg",
+    "https://moku2009.github.io/vrc-photos/8.jpg",
+    "https://moku2009.github.io/vrc-photos/9.jpg",
+    "https://moku2009.github.io/vrc-photos/10.jpg",
+    "https://moku2009.github.io/vrc-photos/11.jpg",
+    "https://moku2009.github.io/vrc-photos/12.jpg",
+    "https://moku2009.github.io/vrc-photos/13.jpg",
+    "https://moku2009.github.io/vrc-photos/14.jpg",
+    "https://moku2009.github.io/vrc-photos/15.jpg",
+    "https://moku2009.github.io/vrc-photos/16.jpg",
+    "https://moku2009.github.io/vrc-photos/17.jpg"
+  ],
+  "works": [
+    {
+      "name": "みかずきピン",
+      "price": "¥200",
+      "url": "https://t0k.booth.pm/items/9304907",
+      "image": "https://booth.pximg.net/c/620x620/17cc3f50-3321-4331-b3b5-a56e262ca2a6/i/9304907/26806d64-d3a1-443c-9594-a0d7b32f0e5e_base_resized.jpg"
+    },
+    {
+      "name": "Zzzギミック",
+      "price": "¥200",
+      "url": "https://t0k.booth.pm/items/9229126",
+      "image": "https://booth.pximg.net/c/620x620/17cc3f50-3321-4331-b3b5-a56e262ca2a6/i/9229126/3abc277d-be4b-4a36-98dc-47fd74aed817_base_resized.jpg"
+    },
+    {
+      "name": "ゆるふわ水彩画eye",
+      "price": "無料",
+      "url": "https://t0k.booth.pm/items/8166706",
+      "image": "https://booth.pximg.net/c/620x620/17cc3f50-3321-4331-b3b5-a56e262ca2a6/i/8166706/d7810210-75e1-4423-88b3-b64696539f18_base_resized.jpg"
+    }
+  ],
+  "song": {
+    "label": "like!",
+    "youtubeId": "o-Y1Npu2wX4",
+    "title": "ラグトレイン / 稲葉曇",
+    "artist": "Camelots \"See you\" Remix"
+  }
+}
